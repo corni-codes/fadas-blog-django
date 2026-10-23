@@ -7,170 +7,327 @@
     <title>Fada's Blog</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+       * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f5f3;
-            color: #171717;
-        }
+:root {
+    --paper: #f8f5ef;
+    --surface: #fffdf9;
+    --ink: #292522;
+    --muted: #77716b;
+    --burgundy: #762f3d;
+    --burgundy-dark: #54202b;
+    --line: #e3dcd2;
+    --soft-accent: #eee5df;
+}
 
-        /* HEADER */
-        .header {
-            max-width: 1100px;
-            margin: auto;
-            padding: 35px 25px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #d8d8d5;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            letter-spacing: -1px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
 
-        .header-text {
-            font-size: 13px;
-            color: #777;
-        }
-  
+.header {
+    max-width: 1160px;
+    margin: auto;
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
+}
 
-        /* INTRO */
-        .intro {
-            max-width: 1100px;
-            margin: auto;
-            padding: 75px 25px 55px;
-        }
+.logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: -1px;
+    color: var(--burgundy);
+}
 
-        .intro small {
-            color: #777;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 11px;
-        }
+.header-text {
+    font-size: 13px;
+    color: var(--muted);
+}
 
-        .intro h1 {
-            max-width: 700px;
-            font-size: clamp(42px, 7vw, 78px);
-            line-height: 0.95;
-            letter-spacing: -4px;
-            margin-top: 15px;
-        }
+/* ACCOUNT NAVIGATION */
 
-        .intro p {
-            max-width: 550px;
-            margin-top: 25px;
-            color: #666;
-            line-height: 1.7;
-            font-size: 16px;
-        }
+.account-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+}
 
-        /* POSTS */
-        .posts {
-            max-width: 1100px;
-            margin: auto;
-            padding: 0 25px 70px;
-        }
+.account-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
 
-        .section-title {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #777;
-            margin-bottom: 15px;
-        }
+.account-nav a:hover {
+    color: var(--burgundy);
+}
 
-        .card {
-            background: #fff;
-            border-top: 1px solid #d8d8d5;
-            padding: 28px 10px;
-            transition: padding-left 0.25s ease,
-                        background 0.25s ease;
-        }
+.account-nav .welcome {
+    color: var(--muted);
+}
 
-        .card:last-child {
-            border-bottom: 1px solid #d8d8d5;
-        }
+.account-nav .logout {
+    color: var(--burgundy);
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: none;
+    padding-bottom: 0;
+}
 
-        .card a {
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
+.account-nav .logout:hover {
+    color: var(--burgundy-dark);
+}
 
-        .card:hover {
-            padding-left: 20px;
-            background: #eeeeeb;
-        }
+/* INTRODUCTION */
 
-        .post-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            color: #888;
-            font-size: 12px;
-        }
+.intro {
+    max-width: 1160px;
+    margin: auto;
+    padding: 90px 30px 75px;
+}
 
-        .card h2 {
-            font-size: clamp(24px, 4vw, 36px);
-            letter-spacing: -1px;
-            margin-bottom: 12px;
-        }
+.intro small {
+    display: inline-block;
+    color: var(--burgundy);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
 
-        .card p {
-            max-width: 700px;
-            color: #666;
-            line-height: 1.7;
-        }
+.intro h1 {
+    max-width: 780px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(46px, 7vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -3px;
+    font-weight: normal;
+    color: var(--ink);
+}
 
-        .read {
-            margin-top: 18px;
-            font-size: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+.intro p {
+    max-width: 540px;
+    margin-top: 26px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 16px;
+}
 
-        /* MOBILE */
-        @media (max-width: 600px) {
+/* POSTS SECTION */
 
-            .header {
-                padding: 25px 18px 20px;
-            }
+.posts {
+    max-width: 1160px;
+    margin: auto;
+    padding: 0 30px 90px;
+}
 
-            .header-text {
-                display: none;
-            }
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    margin-bottom: 20px;
+}
 
-            .intro {
-                padding: 55px 18px 45px;
-            }
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
 
-            .intro h1 {
-                letter-spacing: -2px;
-            }
+/* INDIVIDUAL POST */
 
-            .posts {
-                padding: 0 18px 50px;
-            }
+.card {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 32px 25px;
+    transition:
+        background 0.25s ease,
+        padding-left 0.25s ease;
+}
 
-            .card {
-                padding: 25px 5px;
-            }
+.card:last-child {
+    border-bottom: 1px solid var(--line);
+}
 
-            .card:hover {
-                padding-left: 5px;
-            }
-    
-        }
+.card a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card:hover {
+    background: var(--soft-accent);
+    padding-left: 35px;
+}
+
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.post-meta span:last-child {
+    color: var(--burgundy);
+    font-weight: bold;
+}
+
+.card h2 {
+    max-width: 850px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 4vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    font-weight: normal;
+    margin-bottom: 16px;
+    transition: color 0.2s ease;
+}
+
+.card:hover h2 {
+    color: var(--burgundy);
+}
+
+.card p {
+    max-width: 720px;
+    color: #655f59;
+    font-size: 15px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.read {
+    margin-top: 22px;
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 23px 18px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .header-text {
+        display: none;
+    }
+
+    .account-nav {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .account-nav .welcome {
+        display: none;
+    }
+
+    .intro {
+        padding: 65px 20px 55px;
+    }
+
+    .intro small {
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    .intro h1 {
+        font-size: clamp(42px, 10vw, 62px);
+        letter-spacing: -2px;
+        line-height: 1.05;
+    }
+
+    .intro p {
+        font-size: 15px;
+        margin-top: 22px;
+        line-height: 1.8;
+    }
+
+    .posts {
+        padding: 0 18px 60px;
+    }
+
+    .card {
+        padding: 25px 12px;
+    }
+
+    .card:hover {
+        padding-left: 12px;
+    }
+
+    .post-meta {
+        font-size: 11px;
+        margin-bottom: 16px;
+    }
+
+    .card h2 {
+        font-size: clamp(25px, 7vw, 33px);
+        line-height: 1.2;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    .header {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .account-nav {
+        gap: 9px;
+        font-size: 11px;
+    }
+
+    .intro {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .posts {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
     </style>
 </head>
 
@@ -179,14 +336,8 @@
     <header class="header">
         <div class="logo">Fada's Blog</div>
 
-       
-  
-
-        <div class="header-text">
-            Thoughts, ideas & stories
-        </div>
+    
     </header>
-
 
     <section class="intro">
         <small>Personal Blog</small>
@@ -200,7 +351,6 @@
             building and exploring.
         </p>
     </section>
-
 
     <main class="posts">
 
