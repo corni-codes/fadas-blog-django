@@ -2,7 +2,7 @@ Django Blog
 
 A personal blog built with Django to share thoughts, ideas, knowledge, and things I'm learning, building, and exploring.
 
-Live Demo
+Live Site
 
 "Visit the Blog" (https://fadas-blog-django.onrender.com)
 
