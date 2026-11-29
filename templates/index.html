@@ -1,392 +1,100 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Fada's Blog</title>
 
-    <title>Fada's Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-       * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-:root {
-    --paper: #f8f5ef;
-    --surface: #fffdf9;
-    --ink: #292522;
-    --muted: #77716b;
-    --burgundy: #762f3d;
-    --burgundy-dark: #54202b;
-    --line: #e3dcd2;
-    --soft-accent: #eee5df;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-}
-
-.header {
-    max-width: 1160px;
-    margin: auto;
-    padding: 28px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    border-bottom: 1px solid var(--line);
-}
-
-.logo {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 27px;
-    font-weight: bold;
-    letter-spacing: -1px;
-    color: var(--burgundy);
-}
-
-.header-text {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-/* ACCOUNT NAVIGATION */
-
-.account-nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 13px;
-}
-
-.account-nav a {
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.account-nav a:hover {
-    color: var(--burgundy);
-}
-
-.account-nav .welcome {
-    color: var(--muted);
-}
-
-.account-nav .logout {
-    color: var(--burgundy);
-    font-weight: bold;
-    text-decoration: none;
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-.account-nav .logout:hover {
-    color: var(--burgundy-dark);
-}
-
-/* INTRODUCTION */
-
-.intro {
-    max-width: 1160px;
-    margin: auto;
-    padding: 90px 30px 75px;
-}
-
-.intro small {
-    display: inline-block;
-    color: var(--burgundy);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 22px;
-}
-
-.intro h1 {
-    max-width: 780px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(46px, 7vw, 84px);
-    line-height: 1.02;
-    letter-spacing: -3px;
-    font-weight: normal;
-    color: var(--ink);
-}
-
-.intro p {
-    max-width: 540px;
-    margin-top: 26px;
-    color: var(--muted);
-    line-height: 1.9;
-    font-size: 16px;
-}
-
-/* POSTS SECTION */
-
-.posts {
-    max-width: 1160px;
-    margin: auto;
-    padding: 0 30px 90px;
-}
-
-.section-title {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    color: var(--burgundy);
-    font-size: 11px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    margin-bottom: 20px;
-}
-
-.section-title::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-}
-
-/* INDIVIDUAL POST */
-
-.card {
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding: 32px 25px;
-    transition:
-        background 0.25s ease,
-        padding-left 0.25s ease;
-}
-
-.card:last-child {
-    border-bottom: 1px solid var(--line);
-}
-
-.card a {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-}
-
-.card:hover {
-    background: var(--soft-accent);
-    padding-left: 35px;
-}
-
-.post-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.post-meta span:last-child {
-    color: var(--burgundy);
-    font-weight: bold;
-}
-
-.card h2 {
-    max-width: 850px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(27px, 4vw, 40px);
-    line-height: 1.2;
-    letter-spacing: -0.8px;
-    font-weight: normal;
-    margin-bottom: 16px;
-    transition: color 0.2s ease;
-}
-
-.card:hover h2 {
-    color: var(--burgundy);
-}
-
-.card p {
-    max-width: 720px;
-    color: #655f59;
-    font-size: 15px;
-    line-height: 1.9;
-    overflow-wrap: anywhere;
-}
-
-.read {
-    margin-top: 22px;
-    color: var(--burgundy);
-    font-size: 11px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .header {
-        padding: 23px 18px;
-        gap: 12px;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    .header-text {
-        display: none;
-    }
-
-    .account-nav {
-        gap: 12px;
-        font-size: 12px;
-    }
-
-    .account-nav .welcome {
-        display: none;
-    }
-
-    .intro {
-        padding: 65px 20px 55px;
-    }
-
-    .intro small {
-        letter-spacing: 2px;
-        margin-bottom: 18px;
-    }
-
-    .intro h1 {
-        font-size: clamp(42px, 10vw, 62px);
-        letter-spacing: -2px;
-        line-height: 1.05;
-    }
-
-    .intro p {
-        font-size: 15px;
-        margin-top: 22px;
-        line-height: 1.8;
-    }
-
-    .posts {
-        padding: 0 18px 60px;
-    }
-
-    .card {
-        padding: 25px 12px;
-    }
-
-    .card:hover {
-        padding-left: 12px;
-    }
-
-    .post-meta {
-        font-size: 11px;
-        margin-bottom: 16px;
-    }
-
-    .card h2 {
-        font-size: clamp(25px, 7vw, 33px);
-        line-height: 1.2;
-    }
-
-    .card p {
-        font-size: 14px;
-    }
-}
-
-@media (max-width: 350px) {
-    .header {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .logo {
-        font-size: 19px;
-    }
-
-    .account-nav {
-        gap: 9px;
-        font-size: 11px;
-    }
-
-    .intro {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
-
-    .posts {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-}
-    </style>
+    <link rel="stylesheet" href="{% static 'index.css' %}?v=7">
 </head>
 
 <body>
 
     <header class="header">
-        <div class="logo">Fada's Blog</div>
+        <div class="container header-inner">
+            <a href="{% url 'landing' %}" class="logo">Fada's Blog</a>
 
-    
+            <nav class="account-nav">
+            {% if user.is_authenticated %}
+                <span class="nav-user">Hi, {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-ghost">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-primary">Sign up</a>
+            {% endif %}
+            </nav>
+        </div>
     </header>
 
-    <section class="intro">
-        <small>Personal Blog</small>
-
-        <h1>
-            Ideas worth reading.
-        </h1>
-
-        <p>
-            A collection of thoughts, ideas and things I'm learning,
-            building and exploring.
-        </p>
+    <section class="page-head">
+        <div class="container">
+            <h1>All posts</h1>
+            <p>Everything I've written, newest first.</p>
+        </div>
     </section>
 
-    <main class="posts">
+    <div class="container layout">
 
-        <div class="section-title">
-            Latest posts
-        </div>
+        <main class="posts">
+            {% for post in posts reversed %}
+            <article class="post{% if forloop.first %} post-lead{% endif %}">
+                <a href="/post/{{ post.id }}">
+                    <time class="post-meta">{{ post.created_at|date:"F j, Y" }}</time>
+                    <h3>{{ post.title }}</h3>
+                    {% if forloop.first %}
+                    <p>{{ post.body|truncatewords:45 }}</p>
+                    {% else %}
+                    <p>{{ post.body|truncatewords:25 }}</p>
+                    {% endif %}
+                    <span class="read">Read article</span>
 
-        {% for post in posts reversed %}
+                   <p class="post-likes"><span class="post-heart">♥</span> {{ post.likes.count }} likes </p>
+                </a>
+            </article>
+            {% empty %}
+            <p class="empty">No posts yet. Check back soon.</p>
+            {% endfor %}
+        </main>
 
-        <article class="card">
+        
 
-            <a href="/post/{{post.id}}">
-
-                <div class="post-meta">
-                    <span>{{post.created_at}}</span>
-
-                    <span>Read →</span>
-                </div>
-
-                <h2>{{post.title}}</h2>
-
+        <aside class="sidebar">
+            <section class="side-block">
+                <h2>About</h2>
                 <p>
-                    {{post.body|truncatewords:20}}
+                    Hi, I'm Fada. I write about what I'm learning and building.
+                    I'm a developer, a learner, and someone who enjoys exploring ideas, understanding how things work, and turning thoughts into something meaningful. I believe there's always something new to learn, something to improve, and something worth sharing. 
+                    This blog is a little space where I share my thoughts, experiences, ideas, things I'm learning, and the occasional random observation about life and technology. Not everything here has to be perfect or profound—sometimes, it's simply about putting thoughts into words.
                 </p>
+            </section>
 
-                <div class="read">
-                    Read full article →
-                </div>
+            <section class="side-block">
+                <h2>On this blog</h2>
+                <p>{{ posts|length }} post{{ posts|length|pluralize }} so far.</p>
+            </section>
+        </aside>
 
-            </a>
+    </div>
 
-        </article>
+    <footer class="footer">
+    <div class="container footer-inner">
+        <p>© {% now "Y" %} Fada's Blog</p>
 
-        {% endfor %}
-
-    </main>
+        <div class="footer-links">
+            <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+            <a href="{% url 'terms_of_use' %}">Terms of Use</a>
+        </div>
+    </div>
+    </footer>
+    
 
 </body>
 </html>

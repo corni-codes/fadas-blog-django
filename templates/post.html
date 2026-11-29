@@ -1,0 +1,112 @@
+{% load static %}
+{% load markdown_extras %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ posts.title }} — Fada's Blog</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'index.css' %}?v=6">
+    <link rel="stylesheet" href="{% static 'post.css' %}?v=6">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="{% url 'landing' %}" class="logo">Fada's Blog</a>
+
+            <nav class="account-nav">
+            {% if user.is_authenticated %}
+                <span class="nav-user">Hi, {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-ghost">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-primary">Sign up</a>
+            {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="container article-layout">
+
+        <main class="article-main">
+
+            <a href="{% url 'index' %}" class="back">← Back to Blog</a>
+
+            <header class="article-header">
+                <time class="date">{{ posts.created_at|date:"F j, Y" }}</time>
+                <h1>{{ posts.title }}</h1>
+            </header>
+
+            <div class="content">
+                {{ posts.body|markdown }}
+            </div>
+
+            <div class="like-section">
+    {% if user.is_authenticated %}
+        <form method="POST"
+              action="{% url 'like_post' posts.id %}"
+              id="like-form">
+            {% csrf_token %}
+
+            <button type="submit" class="like-btn {% if liked %}liked{% endif %}"id="like-btn">
+                {% if liked %}
+                    ♥ Unlike
+                {% else %}
+                    ♡ Like
+                {% endif %}
+            </button>
+        </form>
+    {% else %}
+        <p>
+            <a href="{% url 'login' %}">Log in</a> to like this post.
+        </p>
+    {% endif %}
+
+    <span class="like-count" id="like-count">{{ like_count }} likes</span>
+</div>
+
+            <div class="article-end">
+                <a href="{% url 'index' %}" class="btn btn-primary">More posts</a>
+            </div>
+
+        </main>
+
+        <aside class="sidebar">
+            <section class="side-block">
+                <h2>About</h2>
+                <p>
+                    Hi, I'm Fada. I write about what I'm learning and building. <br><br>
+                    Post Images:
+                    {% for post_image in posts.images.all %}
+                    <img src="{{ post_image.image.url }}"
+                        alt="Image related to {{ posts.title }}"
+                        class="related-post-image">
+                    {% empty %}
+                        <p>No related images yet.</p>
+                    {% endfor %}
+                </p>
+            </section>
+        </aside>
+
+    </div>
+   
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© {% now "Y" %} Fada's Blog</p>
+            <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+        </div>
+    </footer>
+    <script src="{% static 'like.js' %}"></script>
+</body>
+</html>

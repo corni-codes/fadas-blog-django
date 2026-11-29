@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Fada's Blog</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'index.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'auth.css' %}?v=1">
+</head>
+
+<body class="auth-page">
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/" class="logo">Fada's Blog</a>
+
+            <nav class="account-nav">
+                <a href="{% url 'signup' %}" class="btn btn-ghost">Create account</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card">
+
+            <span class="eyebrow">Welcome back</span>
+            <h1>Log in to your account.</h1>
+            <p class="subtitle">
+                Continue reading ideas, thoughts, and stories on Fada's Blog.
+            </p>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <p class="message {{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Log in</button>
+            </form>
+            <p class="privacy-notice">
+    <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+    <span>·</span>
+    <a href="{% url 'terms_of_use' %}">Terms of Use</a>
+    </p>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'signup' %}">Sign up</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">© {% now "Y" %} Fada's Blog</div>
+    </footer>
+
+</body>
+</html>

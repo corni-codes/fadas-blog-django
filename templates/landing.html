@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fada's Blog</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'index.css' %}?v=9">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="{% url 'landing' %}" class="logo">Fada's Blog</a>
+
+            <nav class="account-nav">
+                <a href="{% url 'index' %}" class="btn btn-ghost">Blog</a>
+                <a href="{% url 'login' %}" class="btn btn-ghost">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-primary">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="top">
+        <div class="container top-grid">
+            <img class="top-art" src="{% static 'banner.jpeg' %}" alt="Fada's Blog: Thoughts, Ideas, Learning, More">
+
+            <div class="top-text">
+                <h1>Ideas worth reading.</h1>
+                <p>
+                    A collection of thoughts, ideas and things I'm learning,
+                    building and exploring.
+                </p>
+
+                <div class="top-actions">
+                    <a href="{% url 'signup' %}" class="btn btn-primary">Create an account</a>
+                    <a href="{% url 'index' %}" class="btn btn-line">Read the blog</a>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    {% if featured %}
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title">Newest post</h2>
+            </div>
+            <a href="/post/{{ featured.id }}" class="featured featured-wide">
+                <time class="post-meta">{{ featured.created_at|date:"F j, Y" }}</time>
+                <h2>{{ featured.title }}</h2>
+                <p>{{ featured.body|truncatewords:40 }}</p>
+                <span class="read">Read article</span>
+            </a>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if others %}
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title">Latest writing</h2>
+                <a href="{% url 'index' %}" class="more">All posts</a>
+            </div>
+            <div class="grid">
+                {% for post in others %}
+                <article class="tile">
+                    <a href="/post/{{ post.id }}">
+                        <time class="post-meta">{{ post.created_at|date:"F j, Y" }}</time>
+                        <h3>{{ post.title }}</h3>
+                        <p>{{ post.body|truncatewords:22 }}</p>
+                        <span class="read">Read article</span>
+                    </a>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="about-band">
+        <div class="container about-grid">
+            <h2>About this blog</h2>
+            <div>
+                <p>
+                    Hi, I'm Fada. I write about what I'm learning and building.
+                    I'm a developer, a learner, and someone who enjoys exploring ideas, understanding how things work, and turning thoughts into something meaningful. I believe there's always something new to learn, something to improve, and something worth sharing.
+                </p>
+                <p class="about-more">
+                    This blog is a little space where I share my thoughts, experiences, ideas, things I'm learning, and the occasional random observation about life and technology. Not everything here has to be perfect or profound, sometimes it's simply about putting thoughts into words.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'signup' %}" class="btn btn-primary">Sign up</a>
+                    <a href="{% url 'login' %}" class="btn btn-ghost">Log in</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+    <div class="container footer-inner">
+        <p>© {% now "Y" %} Fada's Blog</p>
+
+        <div class="footer-links">
+            <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+            <a href="{% url 'terms_of_use' %}">Terms of Use</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
