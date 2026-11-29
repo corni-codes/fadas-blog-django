@@ -1,0 +1,165 @@
+
+/* ===== Privacy Policy ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #1A1C21;
+    font-family: 'Inter', Arial, sans-serif;
+    line-height: 1.7;
+}
+
+/* Header */
+
+.header {
+    border-bottom: 1px solid #DADDE3;
+    padding: 20px 0;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #1A1C21;
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.account-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.account-nav a {
+    color: #1A1C21;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.account-nav a:hover {
+    color: #1F3FD1;
+}
+
+/* Policy Content */
+
+.privacy-policy {
+    max-width: 850px;
+    margin: 65px auto 90px;
+}
+
+.privacy-policy h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(30px, 5vw, 42px);
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.privacy-policy h2 {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    margin-top: 42px;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.privacy-policy p {
+    color: #5E6573;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.privacy-policy ul {
+    padding-left: 25px;
+    margin-bottom: 22px;
+}
+
+.privacy-policy li {
+    color: #5E6573;
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.privacy-policy a {
+    color: #1F3FD1;
+    text-decoration: none;
+}
+
+.privacy-policy a:hover {
+    text-decoration: underline;
+}
+
+.privacy-policy strong {
+    color: #1A1C21;
+}
+
+/* Footer */
+
+.footer {
+    border-top: 1px solid #DADDE3;
+    padding: 25px 0;
+    text-align: center;
+}
+
+.footer p {
+    color: #5E6573;
+    font-size: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .header {
+        padding: 17px 0;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .account-nav {
+        gap: 14px;
+    }
+
+    .account-nav a {
+        font-size: 13px;
+    }
+
+    .privacy-policy {
+        margin-top: 40px;
+        margin-bottom: 60px;
+    }
+
+    .privacy-policy h1 {
+        font-size: 30px;
+    }
+
+    .privacy-policy h2 {
+        font-size: 19px;
+        margin-top: 32px;
+    }
+
+    .privacy-policy p,
+    .privacy-policy li {
+        font-size: 14px;
+    }
+}
